@@ -23,5 +23,6 @@ jobs:
       - name: Run Tests 🚀
         run: pytest
         env:
-          PYTHONPATH:
+          PYTHONPATH: .
+          
          
