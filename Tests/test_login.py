@@ -1,11 +1,16 @@
 from selenium import webdriver
 from Pages.login_page import LoginPage
 import time
+from selenium.webdriver.chrome.options import Options
+
+
+chrome_options = Options()
+chrome_options.add_argument("--headless")
 
 
 def test_valid_login():
 # 1. Setup
-    driver = webdriver.Chrome()
+    driver = webdriver.Chrome(options=chrome_options)
     login_page = LoginPage(driver)
 
 # 2. Act
@@ -27,7 +32,7 @@ def test_valid_login():
         driver.quit()
 
 def test_invalid_login():
-    driver = webdriver.Chrome()
+    driver = webdriver.Chrome(options=chrome_options)
     failed_login_page = LoginPage(driver)
 
     try:
