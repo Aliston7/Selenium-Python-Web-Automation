@@ -17,6 +17,8 @@ class LoginPage(BasePage) :
         self.password_field = (By.NAME, "password")
         self.login_button = (By.CSS_SELECTOR, "[type = 'submit']")
         self.login_error = (By.CLASS_NAME, "oxd-alert-content-text")
+        self.forgot_password = (By.XPATH, "//p[contains(normalize-space(), 'Forgot your password')]")
+        self.reset_password_button = (By.XPATH, "//button[contains(normalize-space(), 'Reset Password')]")  
         
     def load(self):
         self.driver.get(self.url)
@@ -37,6 +39,7 @@ class LoginPage(BasePage) :
         try:
         # Wait for the header to be visible
             return self.wait.until(EC.visibility_of_element_located(self.dashboard_header)).is_displayed()
+        
     
         except:
             return False
@@ -46,5 +49,14 @@ class LoginPage(BasePage) :
         
         except:
             return False
-            
-
+        
+    def click_forgot_password(self):
+        forgot_password_button = self.wait.until(EC.element_to_be_clickable(self.forgot_password))
+        forgot_password_button.click()
+        
+    def is_reset_password_page_displayed(self):
+        try:
+            return self.wait.until(EC.visibility_of_element_located(self.reset_password_button)).is_displayed()
+        
+        except:
+            return False
